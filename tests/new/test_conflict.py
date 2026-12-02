@@ -1,4 +1,4 @@
-from helpers import cancel_booking, find_free_seat, new_user, seat_state  
+from helpers import cancel_booking, find_free_seat, new_user, seat_state
 
 def test_cannot_cancel_foreign_booking():
   owner = new_user()
