@@ -17,14 +17,14 @@ def test_purchase_one_seat():
     assert r.status_code == 201
     booking = r.json()
     assert booking["status"] == "HELD"
-    assert booking["total_uah"] == seat["price_uah"]
+    assert booking["total_uah"] == seat["price_uah"], f"trace_id: {r.headers.get('X-Trace-Id')}"
 
     # Підтвердження
     r = client.post(f"/bookings/{booking_id}/confirm")
     assert r.status_code == 200
     confirmed = r.json()
     assert confirmed["status"] == "CONFIRMED"
-    assert confirmed["total_uah"] == seat["price_uah"], f"trace_id: {r.headers.get('X-Trace-Id')}"
+    assert confirmed["total_uah"] == seat["price_uah"]
 
     # Бронь у моєму списку
     r = client.get("/bookings")
